@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://paul-gerling.dev/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://paul-gerling.dev/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paul-gerling.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paul-gerling.dev/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://paul-gerling.dev/de/"/>
   </url>
   <url>
-    <loc>https://paul-gerling.dev/en/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://paul-gerling.dev/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://paul-gerling.dev/en/"/>
+    <loc>https://paul-gerling.dev/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paul-gerling.dev/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://paul-gerling.dev/de/"/>
   </url>
 </urlset>
