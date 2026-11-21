@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul Gerling</title>
+<meta name="description" content="Persönliche Seite von Paul Gerling. Informatikstudium in Paderborn, Open-Source-Plugins, Discord-Bots und Apps.">
+<link rel="canonical" href="https://paul-gerling.dev/">
+<link rel="alternate" hreflang="de" href="https://paul-gerling.dev/">
+<link rel="alternate" hreflang="en" href="https://paul-gerling.dev/en/">
+<link rel="alternate" hreflang="x-default" href="https://paul-gerling.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://paul-gerling.dev/">
+<meta property="og:title" content="Paul Gerling">
+<meta property="og:description" content="Informatikstudent in Paderborn. Open-Source-Plugins, Discord-Bots und Apps.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23191714'/%3E%3Ctext x='16' y='22.6' text-anchor='middle' font-family='system-ui,-apple-system,Helvetica,Arial,sans-serif' font-size='19' font-weight='600' fill='%23fcfbf8'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fcfbf8;
+    --text: #191714;
+    --soft: #45403a;
+    --muted: #6b655c;
+    --line: #e7e2d9;
+    --under: #c2b8aa;
+    --mark: #efe9dd;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131211;
+      --text: #f1ede7;
+      --soft: #c9c2b8;
+      --muted: #a29b91;
+      --line: #2a2724;
+      --under: #5d564d;
+      --mark: #3a342b;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--mark); }
+
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--under);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.15s ease, color 0.15s ease;
+  }
+
+  a:hover { text-decoration-color: currentColor; }
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .nb { white-space: nowrap; }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .wrap {
+    max-width: 66rem;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* Kopfzeile */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 4.75rem;
+  }
+
+  .brand {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .top nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.6vw, 1.75rem);
+    font-size: 0.9375rem;
+  }
+
+  .top nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .top nav a:hover { color: var(--text); }
+
+  .top nav .lang {
+    padding-left: clamp(1rem, 2.6vw, 1.75rem);
+    border-left: 1px solid var(--line);
+  }
+
+  /* Einstieg */
+  .hero { padding-top: clamp(3.5rem, 13vh, 8rem); }
+
+  h1 {
+    max-width: 15em;
+    font-size: clamp(2.375rem, 1.3rem + 2.9vw, 3.75rem);
+    font-weight: 650;
+    line-height: 1.04;
+    letter-spacing: -0.038em;
+    text-wrap: balance;
+  }
+
+  .lede {
+    max-width: 35rem;
+    margin-top: 1.5rem;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    color: var(--soft);
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin-top: 2rem;
+    font-weight: 550;
+  }
+
+  .actions span {
+    margin-left: 0.2em;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* Abschnitte */
+  .block {
+    margin-top: clamp(4.5rem, 11vh, 7.5rem);
+    scroll-margin-top: 1.5rem;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .rows > li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 0.375rem 2.5rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .rows > li:last-child { border-bottom: 1px solid var(--line); }
+
+  h3 {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  h3 a { text-decoration-color: transparent; }
+  h3 a:hover { text-decoration-color: currentColor; }
+
+  .meta {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .d {
+    max-width: 36rem;
+    color: var(--soft);
+    text-wrap: pretty;
+  }
+
+  .d a { color: var(--text); }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .more a::after {
+    content: "\2197";
+    margin-left: 0.2em;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .reviews {
+    max-width: 36rem;
+    margin-top: 0.875rem;
+  }
+
+  .reviews summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    text-decoration: underline;
+    text-decoration-color: var(--under);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  .reviews summary::-webkit-details-marker { display: none; }
+  .reviews summary:hover { text-decoration-color: currentColor; }
+
+  .reviews summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .reviews summary::after {
+    content: "";
+    width: 0.42em;
+    height: 0.42em;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: translateY(-0.12em) rotate(45deg);
+    transition: transform 0.15s ease;
+  }
+
+  .reviews[open] summary::after { transform: translateY(0.1em) rotate(-135deg); }
+
+  .reviews ul {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .reviews li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+    color: var(--soft);
+  }
+
+  .rv {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.875rem;
+    margin-bottom: 0.125rem;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .rv b {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .reviews .note {
+    margin-top: 0.875rem;
+    font-size: 0.875rem;
+    color: var(--soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reviews summary::after { transition: none; }
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 3rem clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .about p {
+    max-width: 36rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .about p + p { margin-top: 0.875rem; }
+
+  .about .tools {
+    font-size: 1rem;
+    color: var(--soft);
+  }
+
+  .mail {
+    font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .contact p + p { margin-top: 0.75rem; }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: clamp(4.5rem, 11vh, 7.5rem);
+    padding: 1.5rem 0 2.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  footer a { text-decoration-color: transparent; }
+  footer a:hover { text-decoration-color: currentColor; }
+
+  @media (max-width: 52rem) {
+    .rows > li,
+    .pair { grid-template-columns: minmax(0, 1fr); }
+
+    .rows > li { gap: 0.625rem; }
+  }
+
+  @media (max-width: 30rem) {
+    .top nav a[href="#ueber"] { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">Paul Gerling</a>
+    <nav aria-label="Seite">
+      <a href="#projekte">Projekte</a>
+      <a href="#ueber">Über mich</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="lang" href="en/" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titel">
+      <h1 id="titel">Ich studiere Informatik und baue Plugins, Bots und Apps.</h1>
+      <p class="lede">Ich bin Paul. Neben dem Studium in Paderborn bin ich Werkstudent bei Additive Marking. Die meisten meiner Projekte sind entstanden, weil mir selbst etwas gefehlt hat.</p>
+      <p class="actions">
+        <a href="#projekte">Meine Projekte<span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/LostPaul" rel="me">GitHub<span aria-hidden="true">↗</span></a>
+      </p>
+    </section>
+
+    <section id="projekte" class="block" aria-labelledby="projekte-titel">
+      <h2 id="projekte-titel">Projekte</h2>
+      <ul class="rows">
+        <li>
+          <div>
+            <h3><a href="https://github.com/LostPaul/obsidian-folder-notes">Folder Notes</a></h3>
+            <p class="meta">Obsidian-Plugin, Open Source, seit 2023</p>
+          </div>
+          <div>
+            <p class="d">Gibt Ordnern in Obsidian eigene Notizen, ähnlich wie in Notion. Bisher über <span class="nb">490.000 Downloads</span> und über <span class="nb">700 Sterne</span> auf GitHub. Dazu kommen zwei kleinere Plugins, <a href="https://github.com/LostPaul/obsidian-folder-overview">Folder Overview</a> und <a href="https://github.com/LostPaul/ob-open-files-with-commands">Open Files with Commands</a>.</p>
+            <p class="more">
+              <a href="https://github.com/LostPaul/obsidian-folder-notes">GitHub</a>
+              <a href="https://obsidian.md/plugins?id=folder-notes">Plugin-Seite</a>
+              <a href="https://lostpaul.github.io/obsidian-folder-notes/">Doku</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3><a href="https://discord.com/application-directory/887939311373267005">Emoji Guardian</a></h3>
+            <p class="meta">Discord-Bot, seit 2021</p>
+          </div>
+          <div>
+            <p class="d">Ein von Discord verifizierter Bot, mit dem Server ihre Emojis verwalten und zum Beispiel nur für bestimmte Rollen freigeben. Er läuft auf über <span class="nb">4.500 Servern</span>. Mit meinem zweiten öffentlichen Bot zusammen sind es über <span class="nb">8.000</span>.</p>
+            <p class="more">
+              <a href="https://discord.com/application-directory/887939311373267005">Bei Discord ansehen</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3><a href="https://saver-app.com">Saver</a></h3>
+            <p class="meta">Nebenprojekt, seit 2025</p>
+          </div>
+          <div>
+            <p class="d">Eine App für Lesezeichen, <span class="nb">To-dos</span> und Gewohnheiten. Ich habe sie gebaut, weil meine Sachen über drei Apps verteilt waren.</p>
+            <p class="more">
+              <a href="https://saver-app.com">saver-app.com</a>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="arbeit" class="block" aria-labelledby="arbeit-titel">
+      <h2 id="arbeit-titel">Arbeit</h2>
+      <ul class="rows">
+        <li>
+          <div>
+            <h3><a href="https://additive-marking.de/">Additive Marking</a></h3>
+            <p class="meta">Werkstudent, seit September 2026</p>
+          </div>
+          <p class="d">Softwareentwicklung, vor allem Apps für iOS und Android.</p>
+        </li>
+        <li>
+          <div>
+            <h3><a href="https://www.fiverr.com/paul2845">Fiverr</a></h3>
+            <p class="meta">Freiberuflich, 2023 bis 2025</p>
+          </div>
+          <div>
+            <p class="d">Obsidian-Plugins im Auftrag, für Kunden aus acht Ländern. Elf von zwölf Bewertungen haben fünf Sterne.</p>
+            <p class="more">
+              <a href="https://www.fiverr.com/paul2845">Profil auf Fiverr</a>
+            </p>
+            <details class="reviews">
+              <summary>Bewertungen zusammengefasst ansehen</summary>
+              <p class="note">Das sind Zusammenfassungen meiner Bewertungen auf Fiverr in meinen eigenen Worten, ohne die Namen der Kunden. Die Originale zeige ich gern auf Anfrage.</p>
+              <ul>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 5,0<span class="sr"> von 5 Sternen</span></b><span>Kanada</span><span>geliefert in 2 Wochen</span></p>
+                  <p>Workflow für den Obsidian Web Clipper eingerichtet. Der Kunde schreibt, ich hätte die Anforderungen sofort verstanden und die Grenzen klar erklärt.</p>
+                </li>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 3,7<span class="sr"> von 5 Sternen</span></b><span>Australien</span><span>geliefert in 2 Wochen</span></p>
+                  <p>Sehr zufrieden mit dem Ergebnis, das über den Auftrag hinausging. Die Abstimmung am Anfang fand der Kunde schwierig.</p>
+                </li>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 5,0<span class="sr"> von 5 Sternen</span></b><span>Indien</span><span>geliefert in 1 Tag</span></p>
+                  <p>Lobt die ehrliche und hilfsbereite Art bei allem rund um Obsidian.</p>
+                </li>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 5,0<span class="sr"> von 5 Sternen</span></b><span>Singapur</span><span>geliefert in 2 Tagen</span></p>
+                  <p>Schnelle Antworten, schnelle Arbeit und technisch professionell.</p>
+                </li>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 5,0<span class="sr"> von 5 Sternen</span></b><span>USA</span><span>geliefert in 5 Tagen</span></p>
+                  <p>Genau das bekommen, was gewünscht war. Der Kunde würde wieder buchen.</p>
+                </li>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 5,0<span class="sr"> von 5 Sternen</span></b><span>Deutschland</span><span>geliefert in 1 Tag</span></p>
+                  <p>Aufgabe sehr professionell gelöst, klare Empfehlung.</p>
+                </li>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 5,0<span class="sr"> von 5 Sternen</span></b><span>Schweiz</span><span>geliefert in 2 Tagen</span></p>
+                  <p>Schnell, kompetent und freundlich.</p>
+                </li>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 5,0<span class="sr"> von 5 Sternen</span></b><span>Schweiz</span><span>geliefert in 5 Tagen</span></p>
+                  <p>Ein hochwertiges Plugin, schnell und kompetent programmiert.</p>
+                </li>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 5,0<span class="sr"> von 5 Sternen</span></b><span>USA</span><span>geliefert in 1 Tag</span></p>
+                  <p>Schnell und genau wie bestellt.</p>
+                </li>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 5,0<span class="sr"> von 5 Sternen</span></b><span>Schweiz</span><span>geliefert in 2 Tagen</span></p>
+                  <p>Schnelle Lösung für eine Vorlage und ein Plugin.</p>
+                </li>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 5,0<span class="sr"> von 5 Sternen</span></b><span>Deutschland</span><span>geliefert in 5 Tagen</span></p>
+                  <p>Ein Plugin, das deutsche Gesetzestexte über eine Schnittstelle lädt. Der Kunde lobt die schnellen Antworten und die genaue Abstimmung.</p>
+                </li>
+                <li>
+                  <p class="rv"><b><span aria-hidden="true">★</span> 5,0<span class="sr"> von 5 Sternen</span></b><span>Italien</span><span>geliefert in 2 Tagen</span></p>
+                  <p>Wie erwartet geliefert und sehr hilfsbereit.</p>
+                </li>
+              </ul>
+            </details>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="pair block">
+      <section id="ueber" class="about" aria-labelledby="ueber-titel">
+        <h2 id="ueber-titel">Über mich</h2>
+        <p>Seit Oktober 2025 studiere ich Informatik an der Universität Paderborn.</p>
+        <p>Folder Notes, die Bots und die Aufträge auf Fiverr habe ich von Hand programmiert. Bei Saver habe ich auch so angefangen, inzwischen entsteht dort fast alles mit KI-Werkzeugen wie Claude Code und Codex.</p>
+        <p class="tools">Ich arbeite vor allem mit TypeScript, Node.js, React, Swift, Flutter und Firebase.</p>
+      </section>
+
+      <section id="kontakt" class="contact" aria-labelledby="kontakt-titel">
+        <h2 id="kontakt-titel">Kontakt</h2>
+        <p><a class="mail" href="mailto:contact@paul-gerling.dev">contact@paul-gerling.dev</a></p>
+        <p>Code und Plugins auf <a href="https://github.com/LostPaul">GitHub</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 Paul Gerling</span>
+    <a href="impressum.html">Impressum</a>
+  </footer>
+</div>
+</body>
+</html>
